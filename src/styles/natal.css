@@ -1,0 +1,51 @@
+/* EFEITOS DE ÉPOCA
+   O App coloca uma classe no <body>: tema-natal, tema-anonovo, tema-carnaval etc.
+   Aqui ficam os efeitos (neve/brilhos/confete e luzinhas). As cores de cada tema
+   estão em temas.css. Os efeitos caem DENTRO da "tela de celular" (.phone). */
+
+/* Desliga o efeito antigo, que cobria a página toda */
+body::before { display: none !important; }
+
+/* Neve (Natal), brilhos (Ano Novo) e confete (Carnaval) */
+body.tema-natal .phone::before,
+body.tema-anonovo .phone::before,
+body.tema-carnaval .phone::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, #fff 50%, transparent 60%),
+    radial-gradient(2px 2px at 80% 12%, #e8c77d 50%, transparent 60%),
+    radial-gradient(1px 1px at 67% 40%, #fff 50%, transparent 60%),
+    radial-gradient(2px 2px at 25% 75%, #fff 50%, transparent 60%);
+  background-size: 230px 230px, 310px 310px, 190px 190px, 270px 270px;
+  animation: snow 18s linear infinite;
+}
+/* Confete colorido no Carnaval */
+body.tema-carnaval .phone::before {
+  opacity: .8;
+  background-image:
+    radial-gradient(3px 3px at 15% 20%, #ff4fa3 50%, transparent 60%),
+    radial-gradient(3px 3px at 80% 12%, #ffd23f 50%, transparent 60%),
+    radial-gradient(2px 2px at 67% 40%, #3ddcff 50%, transparent 60%),
+    radial-gradient(3px 3px at 25% 75%, #8aff6a 50%, transparent 60%);
+}
+
+/* Brilhos prateados no Ano Novo */
+body.tema-anonovo .phone::before {
+  opacity: .75;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, #ffffff 50%, transparent 60%),
+    radial-gradient(3px 3px at 80% 12%, #d5deea 50%, transparent 60%),
+    radial-gradient(2px 2px at 67% 40%, #ffffff 50%, transparent 60%),
+    radial-gradient(3px 3px at 25% 75%, #bcc9db 50%, transparent 60%);
+}
+/* Luzinhas prateadas no Ano Novo */
+body.tema-anonovo .bulb { background: #f2f6fb; box-shadow: 0 0 12px #f2f6fb; }
+body.tema-anonovo .bulb:nth-child(2n) { background: #aebfd6; box-shadow: 0 0 12px #aebfd6; }
+
+/* O conteúdo fica acima dos efeitos */
+.header, main, .temas, .footer { position: relative; z-index: 1; }
+
+/* Luzinhas piscando: só no Natal e no Ano Novo */
+body:not(.tema-natal):not(.tema-anonovo) .lights {
+  display: none;
+}

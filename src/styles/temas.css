@@ -1,0 +1,188 @@
+/* CORES DE CADA TEMA
+   O visual "Normal" e o Natal usam as cores do base.css (verde e dourado).
+   Aqui ficam as cores de todos os outros temas.
+   Para criar um tema novo: copie um bloco, troque o nome (body.tema-ID) e as cores,
+   e adicione o tema em src/themes.js. */
+
+/* ---------- ANO NOVO: prateado brilhante ---------- */
+body.tema-anonovo {
+  --bg: #151a22;
+  --panel: #1f2630;
+  --panel2: #2a3340;
+  --gold: #e3e9f2;
+  --cream: #f7f9fc;
+  --muted: #c2ccd9;
+  --line: #ffffff22;
+  background: radial-gradient(ellipse at 50% 0%, #566275 0%, #242c38 50%, #0d1117 100%);
+}
+body.tema-anonovo .phone {
+  background: linear-gradient(180deg, #2f3948 0%, #232b37 42%, #1a2029 100%);
+  border-color: #e3e9f240;
+}
+body.tema-anonovo .hero {
+  background: linear-gradient(135deg, #3a4558 0%, #2a3342 30%, #6b7890 48%, #8d9ab0 52%, #2e3646 70%, #4a5568 100%);
+  border-color: #e3e9f255;
+}
+body.tema-anonovo .hero.alt {
+  background: linear-gradient(140deg, #5a667a, #2e3646);
+}
+/* Título com brilho prateado que passa de um lado a outro */
+body.tema-anonovo .brand {
+  background: linear-gradient(90deg, #9aa7bb 0%, #ffffff 25%, #9aa7bb 50%, #ffffff 75%, #9aa7bb 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: brilho 4s linear infinite;
+}
+@keyframes brilho { to { background-position: -200% 0; } }
+
+/* ---------- PÁSCOA: verde menta ---------- */
+body.tema-pascoa {
+  --bg: #1d4d44;
+  --panel: #246155;
+  --panel2: #2b7566;
+  --gold: #b5f2d6;
+  --cream: #f3fffa;
+  --muted: #cdeee2;
+  --line: #ffffff22;
+  background: radial-gradient(ellipse at 50% 0%, #4fb89a 0%, #256657 50%, #123830 100%);
+}
+body.tema-pascoa .phone {
+  background: linear-gradient(180deg, #2f7d6c 0%, #266b5c 42%, #1d4d44 100%);
+  border-color: #b5f2d640;
+}
+body.tema-pascoa .hero {
+  background: linear-gradient(145deg, #3f9a86, #2b7a69 68%, #4a9a85);
+  border-color: #b5f2d655;
+}
+body.tema-pascoa .hero.alt {
+  background: linear-gradient(140deg, #4a9a85, #2b7a69);
+}
+
+/* ---------- CARNAVAL: roxo e magenta com amarelo ---------- */
+body.tema-carnaval {
+  --bg: #2a0f3d;
+  --panel: #3a1654;
+  --panel2: #4a1d69;
+  --gold: #ffd23f;
+  --cream: #fff6e8;
+  --muted: #e0c6f0;
+  --line: #ffffff1f;
+  background: radial-gradient(ellipse at 50% 0%, #7a2a9c 0%, #3a1456 50%, #1c0a2b 100%);
+}
+body.tema-carnaval .phone {
+  background: linear-gradient(180deg, #51206f 0%, #3d1658 42%, #2a0f3d 100%);
+  border-color: #ffd23f36;
+}
+body.tema-carnaval .hero {
+  background: linear-gradient(145deg, #8a2fb0, #5b1f82 68%, #c2185b);
+  border-color: #ffd23f44;
+}
+body.tema-carnaval .hero.alt {
+  background: linear-gradient(140deg, #c2185b, #5b1f82);
+}
+
+/* ---------- DIA DAS MÃES: vinho e rosé ---------- */
+body.tema-maes {
+  --bg: #3b1626;
+  --panel: #4b1f33;
+  --panel2: #5a2640;
+  --gold: #ffb4a8;
+  --cream: #fff3ef;
+  --muted: #e8c3c9;
+  --line: #ffffff1f;
+  background: radial-gradient(ellipse at 50% 0%, #8a3a5c 0%, #4a1d33 50%, #25101a 100%);
+}
+body.tema-maes .phone {
+  background: linear-gradient(180deg, #5e2842 0%, #4a1d33 42%, #3b1626 100%);
+  border-color: #ffb4a836;
+}
+body.tema-maes .hero {
+  background: linear-gradient(145deg, #9c4466, #6e2b4a 68%, #a8505a);
+  border-color: #ffb4a844;
+}
+body.tema-maes .hero.alt {
+  background: linear-gradient(140deg, #a8505a, #6e2b4a);
+}
+
+/* ---------- FESTA JUNINA: terra, fogueira e milho ---------- */
+body.tema-junina {
+  --bg: #3a1d12;
+  --panel: #4a2617;
+  --panel2: #5a2f1d;
+  --gold: #ffc857;
+  --cream: #fff4e0;
+  --muted: #e6cfb4;
+  --line: #ffffff1f;
+  background: radial-gradient(ellipse at 50% 0%, #8a4a22 0%, #4a2214 50%, #26110a 100%);
+}
+body.tema-junina .phone {
+  background: linear-gradient(180deg, #5e3320 0%, #4a2617 42%, #3a1d12 100%);
+  border-color: #ffc85736;
+}
+body.tema-junina .hero {
+  background: linear-gradient(145deg, #9a4d22, #6b3018 68%, #a33b2b);
+  border-color: #ffc85744;
+}
+body.tema-junina .hero.alt {
+  background: linear-gradient(140deg, #a33b2b, #6b3018);
+}
+
+/* ---------- DIA DOS PAIS: azul-aço e cobre ---------- */
+body.tema-pais {
+  --bg: #16283a;
+  --panel: #1d3550;
+  --panel2: #25425f;
+  --gold: #f0b36a;
+  --cream: #f4f1ea;
+  --muted: #c0cfdd;
+  --line: #ffffff1f;
+  background: radial-gradient(ellipse at 50% 0%, #2f5a82 0%, #1a3048 50%, #0c1824 100%);
+}
+body.tema-pais .phone {
+  background: linear-gradient(180deg, #244766 0%, #1d3550 42%, #16283a 100%);
+  border-color: #f0b36a36;
+}
+body.tema-pais .hero {
+  background: linear-gradient(145deg, #2f6190, #234a6e 68%, #4b5a6b);
+  border-color: #f0b36a44;
+}
+body.tema-pais .hero.alt {
+  background: linear-gradient(140deg, #4b5a6b, #234a6e);
+}
+
+/* ---------- DIA DAS CRIANÇAS: azul-céu e amarelo ---------- */
+body.tema-criancas {
+  --bg: #12406b;
+  --panel: #18507f;
+  --panel2: #1f5f95;
+  --gold: #ffd23f;
+  --cream: #fffaf0;
+  --muted: #cfe6f7;
+  --line: #ffffff1f;
+  background: radial-gradient(ellipse at 50% 0%, #2f8fd0 0%, #154a7a 50%, #0a2a48 100%);
+}
+body.tema-criancas .phone {
+  background: linear-gradient(180deg, #1f6aa6 0%, #18507f 42%, #12406b 100%);
+  border-color: #ffd23f36;
+}
+body.tema-criancas .hero {
+  background: linear-gradient(145deg, #2f8fd0, #1f6aa6 68%, #d65a8a);
+  border-color: #ffd23f44;
+}
+body.tema-criancas .hero.alt {
+  background: linear-gradient(140deg, #d65a8a, #1f6aa6);
+}
+
+/* No celular a tela toda usa a cor do tema */
+@media (max-width: 480px) {
+  body.tema-anonovo { background: #232b37; }
+  body.tema-pascoa { background: #266b5c; }
+  body.tema-carnaval { background: #3d1658; }
+  body.tema-maes { background: #4a1d33; }
+  body.tema-junina { background: #4a2617; }
+  body.tema-pais { background: #1d3550; }
+  body.tema-criancas { background: #18507f; }
+}
