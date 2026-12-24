@@ -1,35 +1,30 @@
 import { useState } from 'react'
 
-// A linha do tempo agora é editável pelo administrador.
-// Por enquanto fica salva neste navegador. Na Etapa 3 vai para o banco de dados.
-export default function Jornada({ eventos, salvarEventos, admin, aviso }) {
+// A linha do tempo é editável só pelo administrador (o banco de dados também confere isso).
+export default function Jornada({ eventos, salvarEvento, excluirEvento, moverEvento, admin, aviso }) {
   const [edicao, setEdicao] = useState(null) // null = formulário fechado
 
-  function salvar(e) {
+  async function salvar(e) {
     e.preventDefault()
-    const ev = {
-      ...edicao,
+    const ok = await salvarEvento({
+      id: edicao.id,
       quando: edicao.quando.trim(),
       titulo: edicao.titulo.trim(),
       texto: edicao.texto.trim(),
-    }
-    if (ev.id) salvarEventos(eventos.map((x) => (x.id === ev.id ? ev : x)))
-    else salvarEventos([...eventos, { ...ev, id: Date.now() }])
-    setEdicao(null)
-    aviso('Linha do tempo atualizada ✨')
+    })
+    if (ok) setEdicao(null)
+    aviso(ok ? 'Linha do tempo atualizada ✨' : 'Não consegui salvar. Tente de novo.')
   }
 
-  function excluir(ev) {
+  async function excluir(ev) {
     if (!window.confirm(`Excluir "${ev.titulo}"?`)) return
-    salvarEventos(eventos.filter((x) => x.id !== ev.id))
+    const ok = await excluirEvento(ev.id)
+    if (!ok) aviso('Não consegui excluir. Tente de novo.')
   }
 
-  function mover(indice, direcao) {
-    const novo = [...eventos]
-    const alvo = indice + direcao
-    if (alvo < 0 || alvo >= novo.length) return
-    ;[novo[indice], novo[alvo]] = [novo[alvo], novo[indice]]
-    salvarEventos(novo)
+  async function mover(indice, direcao) {
+    const ok = await moverEvento(indice, direcao)
+    if (!ok) aviso('Não consegui mudar a ordem. Tente de novo.')
   }
 
   return (

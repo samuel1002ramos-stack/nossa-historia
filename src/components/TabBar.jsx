@@ -6,10 +6,13 @@ const ABAS = [
   { id: 'historia', icone: '📖', rotulo: 'História' },
 ]
 
-export default function TabBar({ aba, onChange }) {
+const ABA_CONVITES = { id: 'convites', icone: '🔗', rotulo: 'Convites' }
+
+export default function TabBar({ aba, admin, onChange }) {
+  const abas = admin ? [...ABAS, ABA_CONVITES] : ABAS
   return (
-    <nav className="tabbar" aria-label="Menu principal">
-      {ABAS.map((a) => (
+    <nav className="tabbar" aria-label="Menu principal" style={{ "--abas": abas.length }}>
+      {abas.map((a) => (
         <button
           key={a.id}
           className={'tab' + (aba === a.id ? ' ativa' : '') + (a.destaque ? ' destaque' : '')}

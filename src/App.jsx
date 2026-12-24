@@ -2,28 +2,39 @@ import { useEffect, useRef, useState } from 'react'
 import Header from './components/Header.jsx'
 import TabBar from './components/TabBar.jsx'
 import TemaSeletor from './components/TemaSeletor.jsx'
-import BoasVindas from './components/BoasVindas.jsx'
+import SemAcesso from './components/SemAcesso.jsx'
+import Carregando from './components/Carregando.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Album from './pages/Album.jsx'
 import Enviar from './pages/Enviar.jsx'
 import Jornada from './pages/Jornada.jsx'
+import Convites from './pages/Convites.jsx'
 import { useLocalStorage } from './lib/useLocalStorage.js'
-import { EVENTOS_PADRAO } from './lib/eventosPadrao.js'
+import { useSessao } from './lib/sessao.js'
+import { useDados } from './lib/useDados.js'
 import { TEMAS, TEMA_NEUTRO, estaLiberado, temaDaEpoca, temaPorId, textoAbertura, visivel } from './themes.js'
 
+// Porteiro: só deixa entrar quem tem login válido (o link pessoal).
 export default function App() {
+  const { estado, sair } = useSessao()
+  if (estado.fase === 'carregando') return <Carregando />
+  if (estado.fase === 'erro') return <SemAcesso motivo={estado.motivo} />
+  return <Casa perfil={estado} sair={sair} />
+}
+
+function Casa({ perfil, sair }) {
   const [aba, setAba] = useState('inicio')
   const [modoEnviar, setModoEnviar] = useState(null) // 'foto' | 'mensagem' | null
-  // Mesmas chaves do HTML original, então o que já foi salvo continua aparecendo
-  const [fotos, salvarFotos] = useLocalStorage('nn_photos', [])
-  const [mensagens, salvarMensagens] = useLocalStorage('nn_messages', [])
-  const [eventos, salvarEventos] = useLocalStorage('ns_eventos', EVENTOS_PADRAO)
-  const [nome, setNome] = useLocalStorage('ns_nome', '')
+  const nome = perfil.nome
+  const dados = useDados(perfil.id)
+  const { fotos, mensagens, eventos } = dados
   const [letraGrande, setLetraGrande] = useLocalStorage('ns_letra_grande', false)
   // 'auto' = usa o tema da época. Ou o id do tema que a pessoa escolheu.
   const [escolha, setEscolha] = useLocalStorage('ns_tema', 'auto')
-  // PROVISÓRIO: na Etapa 3, "administrador" passará a depender do login (Supabase).
-  const [admin, setAdmin] = useState(false)
+  // Só quem é administrador de verdade (confirmado no banco) vê o botão. O modo liga e desliga.
+  const souAdmin = perfil.papel === 'admin'
+  const [modoAdmin, setModoAdmin] = useState(false)
+  const admin = souAdmin && modoAdmin
   const [toast, setToast] = useState('')
   const timer = useRef(null)
 
@@ -72,7 +83,8 @@ export default function App() {
   }
 
   function alternarAdmin() {
-    setAdmin(!admin)
+    if (admin && aba === 'convites') setAba('inicio')
+    setModoAdmin(!modoAdmin)
     aviso(admin ? 'Modo administrador desligado' : 'Modo administrador ligado 🔑')
   }
 
@@ -89,6 +101,12 @@ export default function App() {
             🔑 Modo administrador ligado · temas liberados · você pode editar e apagar tudo
           </div>
         )}
+        {dados.falhou && (
+          <div className="admin-faixa">
+            Não consegui atualizar o álbum.{' '}
+            <button className="link" onClick={dados.recarregar}>Tentar de novo</button>
+          </div>
+        )}
         <main>
           {aba === 'inicio' && (
             <Inicio
@@ -96,7 +114,6 @@ export default function App() {
               mensagens={mensagens}
               tema={tema}
               nome={nome}
-              naoSouEu={() => setNome('')}
               irPara={irPara}
               seletor={
                 <TemaSeletor
@@ -111,10 +128,10 @@ export default function App() {
           {aba === 'album' && (
             <Album
               fotos={fotos}
-              salvarFotos={salvarFotos}
               mensagens={mensagens}
-              salvarMensagens={salvarMensagens}
-              nome={nome}
+              meuId={perfil.id}
+              apagarFoto={dados.apagarFoto}
+              apagarMensagem={dados.apagarMensagem}
               admin={admin}
               aviso={aviso}
               irPara={irPara}
@@ -124,10 +141,8 @@ export default function App() {
             <Enviar
               modoInicial={modoEnviar}
               nome={nome}
-              fotos={fotos}
-              salvarFotos={salvarFotos}
-              mensagens={mensagens}
-              salvarMensagens={salvarMensagens}
+              adicionarFotos={dados.adicionarFotos}
+              adicionarMensagem={dados.adicionarMensagem}
               aviso={aviso}
               irPara={irPara}
             />
@@ -135,25 +150,33 @@ export default function App() {
           {aba === 'historia' && (
             <Jornada
               eventos={eventos}
-              salvarEventos={salvarEventos}
+              salvarEvento={dados.salvarEvento}
+              excluirEvento={dados.excluirEvento}
+              moverEvento={dados.moverEvento}
               admin={admin}
               aviso={aviso}
             />
           )}
+          {aba === 'convites' && admin && <Convites meuId={perfil.id} aviso={aviso} />}
         </main>
 
         <div className="footer">
           Feito com <span>♥</span> para a nossa família
           <br />
-          <button className="admin-botao" onClick={alternarAdmin}>
-            {admin ? '🔓 Sair do modo administrador' : '🔑 Administrador'}
-          </button>
+          {souAdmin && (
+            <>
+              <button className="admin-botao" onClick={alternarAdmin}>
+                {admin ? '🔓 Sair do modo administrador' : '🔑 Administrador'}
+              </button>
+              <br />
+              <button className="link" onClick={sair}>Sair deste aparelho</button>
+            </>
+          )}
         </div>
 
-        <TabBar aba={aba} onChange={(id) => irPara(id)} />
+        <TabBar aba={aba} admin={admin} onChange={(id) => irPara(id)} />
       </div>
 
-      {!nome && <BoasVindas onEntrar={setNome} />}
       <div className={'toast' + (toast ? ' show' : '')} role="status">{toast}</div>
     </>
   )

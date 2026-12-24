@@ -7,7 +7,7 @@ const ANOS = Array.from({ length: anoAtual - 1929 }, (_, i) => anoAtual - i)
 
 // Tela de ENVIAR: uma pergunta por vez, botões grandes.
 export default function Enviar({
-  modoInicial, nome, fotos, salvarFotos, mensagens, salvarMensagens, aviso, irPara,
+  modoInicial, nome, adicionarFotos, adicionarMensagem, aviso, irPara,
 }) {
   const [modo, setModo] = useState(modoInicial) // null | foto | mensagem | pronto
   const [feito, setFeito] = useState('') // o que acabou de ser enviado
@@ -54,31 +54,32 @@ export default function Enviar({
     }
   }
 
-  function enviarFotos() {
-    const agora = new Date().toISOString()
-    const novas = previas.map((src) => ({
-      src,
-      autor: nome,
-      data: agora,
-      quem: quem.trim(),
-      quando: { mes: mes ? Number(mes) : null, ano: Number(ano) },
-    }))
-    if (salvarFotos([...fotos, ...novas])) {
+  async function enviarFotos() {
+    if (ocupado) return
+    setOcupado(true)
+    const ok = await adicionarFotos(
+      previas.map((src) => ({ src, quem: quem.trim(), mes, ano }))
+    )
+    setOcupado(false)
+    if (ok) {
       setFeito('foto')
       setModo('pronto')
     } else {
-      aviso('O espaço deste aparelho acabou. Tente enviar menos fotos de uma vez.')
+      aviso('Não consegui enviar. Veja a internet e tente de novo.')
     }
   }
 
-  function enviarMensagem(e) {
+  async function enviarMensagem(e) {
     e.preventDefault()
-    const nova = { name: nome, text: texto.trim(), data: new Date().toISOString() }
-    if (salvarMensagens([...mensagens, nova])) {
+    if (ocupado) return
+    setOcupado(true)
+    const ok = await adicionarMensagem(texto.trim())
+    setOcupado(false)
+    if (ok) {
       setFeito('mensagem')
       setModo('pronto')
     } else {
-      aviso('Não foi possível salvar a mensagem.')
+      aviso('Não consegui enviar a mensagem. Tente de novo.')
     }
   }
 
@@ -138,7 +139,9 @@ export default function Enviar({
           </small>
           <div className="form-botoes">
             <button type="button" className="secundario" onClick={() => setModo(null)}>‹ Voltar</button>
-            <button className="primary" disabled={!texto.trim()}>Enviar mensagem</button>
+            <button className="primary" disabled={!texto.trim() || ocupado}>
+              {ocupado ? 'Enviando…' : 'Enviar mensagem'}
+            </button>
           </div>
         </form>
       </section>
@@ -223,7 +226,9 @@ export default function Enviar({
             Continuar ›
           </button>
         ) : (
-          <button className="primary" onClick={enviarFotos}>Enviar ✓</button>
+          <button className="primary" disabled={ocupado} onClick={enviarFotos}>
+            {ocupado ? 'Enviando… aguarde' : 'Enviar ✓'}
+          </button>
         )}
       </div>
     </section>

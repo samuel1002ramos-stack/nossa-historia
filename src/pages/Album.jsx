@@ -5,7 +5,7 @@ import { anoDaFoto, formatarData, rotuloQuando } from '../lib/datas.js'
 
 // ÁLBUM: só para ver. Fotos viram polaroids, mensagens viram bilhetinhos.
 export default function Album({
-  fotos, salvarFotos, mensagens, salvarMensagens, nome, admin, aviso, irPara,
+  fotos, mensagens, meuId, apagarFoto, apagarMensagem, admin, aviso, irPara,
 }) {
   const [filtro, setFiltro] = useState('tudo') // tudo | foto | msg
   const [ano, setAno] = useState('todos')
@@ -13,16 +13,18 @@ export default function Album({
   const [pergunta, setPergunta] = useState(null) // { texto, acao }
 
   // Cada pessoa só apaga o que ela mesma enviou (o administrador apaga tudo).
-  // PROVISÓRIO: na Etapa 3 isto passa a usar o login de verdade.
-  const pode = (autor) => admin || (nome && autor === nome)
+  // Quem garante isso de verdade é o banco de dados; aqui só escondemos o botão.
+  const pode = (autorId) => admin || autorId === meuId
+  // número fixo a partir do id, para a cor do bilhete não mudar de lugar
+  const numero = (id) => [...String(id)].reduce((s, c) => s + c.charCodeAt(0), 0)
 
   // Junta fotos e mensagens, mais novas (enviadas) primeiro
   const todos = [
-    ...fotos.map((p, i) => ({
-      tipo: 'foto', p, i, quando: p.data ? +new Date(p.data) : 0, ano: anoDaFoto(p),
+    ...fotos.map((p) => ({
+      tipo: 'foto', p, i: p.id, quando: p.data ? +new Date(p.data) : 0, ano: anoDaFoto(p),
     })),
-    ...mensagens.map((m, i) => ({
-      tipo: 'msg', m, i, quando: m.data ? +new Date(m.data) : 0,
+    ...mensagens.map((m) => ({
+      tipo: 'msg', m, i: m.id, quando: m.data ? +new Date(m.data) : 0,
       ano: m.data ? new Date(m.data).getFullYear() : null,
     })),
   ].sort((a, b) => b.quando - a.quando)
@@ -37,20 +39,20 @@ export default function Album({
   function pedirApagarFoto(item) {
     setPergunta({
       texto: 'Quer mesmo apagar esta foto?',
-      acao: () => {
-        salvarFotos(fotos.filter((_, k) => k !== item.i))
+      acao: async () => {
+        const ok = await apagarFoto(item.p)
         setAberta(null)
-        aviso('Foto apagada.')
+        aviso(ok ? 'Foto apagada.' : 'Não consegui apagar. Tente de novo.')
       },
     })
   }
 
-  function pedirApagarMensagem(i) {
+  function pedirApagarMensagem(id) {
     setPergunta({
       texto: 'Quer mesmo apagar esta mensagem?',
-      acao: () => {
-        salvarMensagens(mensagens.filter((_, k) => k !== i))
-        aviso('Mensagem apagada.')
+      acao: async () => {
+        const ok = await apagarMensagem(id)
+        aviso(ok ? 'Mensagem apagada.' : 'Não consegui apagar. Tente de novo.')
       },
     })
   }
@@ -112,7 +114,7 @@ export default function Album({
                   onClick={() => setAberta(pos)}
                   aria-label={`Abrir foto enviada por ${p.autor || 'um familiar'}`}
                 >
-                  <img src={p.src} alt="" loading="lazy" />
+                  {p.src ? <img src={p.src} alt="" loading="lazy" /> : <span className="sem-foto">📷</span>}
                   <span className="pol-texto">
                     <span className="pol-quando">
                       {rotuloQuando(p.quando) || formatarData(p.data) || 'Uma lembrança'}
@@ -127,7 +129,7 @@ export default function Album({
             return (
               <article
                 key={'m' + t.i}
-                className={'bilhete cor' + (t.i % 3)}
+                className={'bilhete cor' + (numero(t.i) % 3)}
                 style={{ '--rot': rot(n + 2) + 'deg' }}
               >
                 <p>{m.text}</p>
@@ -135,7 +137,7 @@ export default function Album({
                   <b>{m.name}</b>
                   <small>{formatarData(m.data)}</small>
                 </div>
-                {pode(m.name) && (
+                {pode(m.autor_id) && (
                   <button className="bil-apagar" onClick={() => pedirApagarMensagem(t.i)}>
                     🗑 Apagar
                   </button>
@@ -152,7 +154,7 @@ export default function Album({
           indice={aberta}
           onMudar={setAberta}
           onFechar={() => setAberta(null)}
-          podeApagar={(p) => pode(p.autor)}
+          podeApagar={(p) => pode(p.autor_id)}
           onExcluir={pedirApagarFoto}
         />
       )}
@@ -168,10 +170,6 @@ export default function Album({
         />
       )}
 
-      <p className="aviso-demo">
-        Esta versão de demonstração guarda tudo neste aparelho. Para todos verem as mesmas
-        fotos e mensagens, vamos conectar o banco de dados online.
-      </p>
     </section>
   )
 }

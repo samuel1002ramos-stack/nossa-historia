@@ -1,6 +1,6 @@
 import InstalarApp from '../components/InstalarApp.jsx'
 
-export default function Inicio({ fotos, mensagens, tema, nome, naoSouEu, irPara, seletor }) {
+export default function Inicio({ fotos, mensagens, tema, nome, irPara, seletor }) {
   return (
     <section className="panel active">
       <div className="hero">
@@ -12,7 +12,6 @@ export default function Inicio({ fotos, mensagens, tema, nome, naoSouEu, irPara,
 
       <div className="ola">
         Olá, <b>{nome}</b>!
-        <button className="link" onClick={naoSouEu}>Não sou eu</button>
       </div>
 
       <div className="grandes">
