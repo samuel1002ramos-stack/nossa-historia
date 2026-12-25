@@ -52,10 +52,14 @@ async function carregarPerfil() {
 
 // Entra com um código que não veio pelo endereço (por exemplo, colado).
 async function entrarComCodigo(codigo) {
-  const r = await trocarCodigoPorLogin(codigo)
-  if (r.erro) return { fase: 'erro', motivo: r.erro }
-  const atual = await carregarPerfil()
-  return atual.perfil ? { fase: 'ok', ...atual.perfil } : { fase: 'erro', motivo: atual.motivo }
+  try {
+    const r = await trocarCodigoPorLogin(codigo)
+    if (r.erro) return { fase: 'erro', motivo: r.erro }
+    const atual = await carregarPerfil()
+    return atual.perfil ? { fase: 'ok', ...atual.perfil } : { fase: 'erro', motivo: atual.motivo }
+  } catch {
+    return { fase: 'erro', motivo: 'falha' }
+  }
 }
 
 async function iniciar() {
@@ -84,7 +88,9 @@ export function useSessao() {
 
   useEffect(() => {
     let vivo = true
-    ;(inicio ??= iniciar()).then((e) => vivo && setEstado(e))
+    ;(inicio ??= iniciar())
+      .catch(() => ({ fase: 'erro', motivo: 'falha' })) // nunca ficar em "Abrindo o álbum…"
+      .then((e) => vivo && setEstado(e))
     const { data } = supabase.auth.onAuthStateChange((evento) => {
       if (evento === 'SIGNED_OUT') {
         setEstado((antes) => (antes.fase === 'erro' ? antes : { fase: 'erro', motivo: 'saiu' }))

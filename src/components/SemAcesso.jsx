@@ -27,6 +27,8 @@ const TEXTOS = {
     ico: '👋',
     titulo: 'Você saiu deste aparelho',
     texto: 'Para entrar de novo, toque no seu link pessoal que o Samuel enviou pelo WhatsApp.',
+    textoNoApp:
+      'Para entrar de novo, copie o seu link pessoal no WhatsApp e cole aqui.',
     colar: 'Colar meu link',
   },
   falha: {
@@ -40,7 +42,6 @@ const TEXTOS = {
     titulo: 'Bem-vindo ao Nossa História',
     texto:
       'Este é o álbum privado da nossa família. Para entrar, toque no seu link pessoal que o Samuel enviou pelo WhatsApp.',
-    // Dentro do app instalado, "toque no link" mandaria a pessoa para fora do app.
     textoNoApp:
       'Este é o álbum privado da nossa família. Para entrar, copie o seu link pessoal no WhatsApp e cole aqui.',
     colar: 'Colar meu link',
@@ -57,7 +58,8 @@ export default function SemAcesso({ motivo, onColar }) {
   const [aviso, setAviso] = useState('')
   const [entrando, setEntrando] = useState(false)
   const t = TEXTOS[motivo] || TEXTOS.sem_login
-  const noApp = motivo === 'sem_login' && estaInstalado()
+  // Dentro do app instalado, "toque no link" mandaria a pessoa para fora do app.
+  const noApp = estaInstalado() && Boolean(t.textoNoApp)
 
   async function colar() {
     if (entrando) return
