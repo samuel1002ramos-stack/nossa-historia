@@ -1,0 +1,92 @@
+
+> nossa-historia@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: o link sozinho
+ok 1 - o link sozinho
+  ---
+  duration_ms: 0.417
+  type: 'test'
+  ...
+# Subtest: só o pedaço do link
+ok 2 - só o pedaço do link
+  ---
+  duration_ms: 0.386833
+  type: 'test'
+  ...
+# Subtest: com letras maiúsculas
+ok 3 - com letras maiúsculas
+  ---
+  duration_ms: 0.03375
+  type: 'test'
+  ...
+# Subtest: escrito com & em vez de \#
+ok 4 - escrito com & em vez de \#
+  ---
+  duration_ms: 0.031667
+  type: 'test'
+  ...
+# Subtest: link seguido de ponto final
+ok 5 - link seguido de ponto final
+  ---
+  duration_ms: 0.034041
+  type: 'test'
+  ...
+# Subtest: a mensagem inteira do WhatsApp
+ok 6 - a mensagem inteira do WhatsApp
+  ---
+  duration_ms: 0.056417
+  type: 'test'
+  ...
+# Subtest: código com 63 caracteres
+ok 7 - código com 63 caracteres
+  ---
+  duration_ms: 0.028584
+  type: 'test'
+  ...
+# Subtest: código com 65 caracteres
+ok 8 - código com 65 caracteres
+  ---
+  duration_ms: 0.029667
+  type: 'test'
+  ...
+# Subtest: código com uma letra fora de a–f
+ok 9 - código com uma letra fora de a–f
+  ---
+  duration_ms: 0.211041
+  type: 'test'
+  ...
+# Subtest: texto sem link nenhum
+ok 10 - texto sem link nenhum
+  ---
+  duration_ms: 0.253708
+  type: 'test'
+  ...
+# Subtest: texto vazio
+ok 11 - texto vazio
+  ---
+  duration_ms: 0.070833
+  type: 'test'
+  ...
+# Subtest: nada copiado (vazio do navegador)
+ok 12 - nada copiado (vazio do navegador)
+  ---
+  duration_ms: 0.0255
+  type: 'test'
+  ...
+# Subtest: nada copiado (indefinido)
+ok 13 - nada copiado (indefinido)
+  ---
+  duration_ms: 0.020583
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45.535833

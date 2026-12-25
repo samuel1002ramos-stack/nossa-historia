@@ -1,0 +1,36 @@
+Verificação da versão NOVA
+Branch fix/iphone-colar-link, commit b38d97c. Capturada em 2026-12-25 17:57 -03.
+Robô de navegador (Playwright) no computador, contra um Supabase simulado: nada tocou no Supabase de verdade.
+Telas: computador 1440x900 e celular 390x844. PASS = comportamento conferido.
+
+PASS [desktop:A] sem login: aparece a tela de boas-vindas
+PASS [desktop:A] existe um botão "Colar meu link"
+PASS [desktop:A] a dica de como copiar está na tela
+PASS [desktop:A] na aba do navegador o texto continua mandando tocar no link
+PASS [desktop:A] depois de colar: entrou no álbum (Início mostra "Olá, Dona Teste!")
+PASS [desktop:A] o login ficou guardado neste aparelho (localStorage nh_sessao)
+PASS [desktop:B] dentro do app: a tela manda copiar o link e colar, e não tocar no link
+PASS [desktop:B] sem link copiado: aparece um aviso explicando como copiar
+PASS [desktop:F] depois de sair dentro do app: a tela manda copiar e colar, e não tocar no link
+PASS [desktop:F] depois de sair dentro do app: botão "Colar meu link" presente
+PASS [desktop:C] colagem não permitida: aviso pede para tentar de novo e permitir
+PASS [desktop:D] caminho de sempre: abrir o link pelo endereço entra normalmente
+PASS [desktop:D] link que não vale: aparece "Colar o link novo"
+PASS [desktop:D] colar um link que também não vale: volta para a mesma tela, sem travar
+PASS [mobile:A] sem login: aparece a tela de boas-vindas
+PASS [mobile:A] existe um botão "Colar meu link"
+PASS [mobile:A] a dica de como copiar está na tela
+PASS [mobile:A] na aba do navegador o texto continua mandando tocar no link
+PASS [mobile:A] depois de colar: entrou no álbum (Início mostra "Olá, Dona Teste!")
+PASS [mobile:A] o login ficou guardado neste aparelho (localStorage nh_sessao)
+PASS [mobile:B] dentro do app: a tela manda copiar o link e colar, e não tocar no link
+PASS [mobile:B] sem link copiado: aparece um aviso explicando como copiar
+PASS [mobile:F] depois de sair dentro do app: a tela manda copiar e colar, e não tocar no link
+PASS [mobile:F] depois de sair dentro do app: botão "Colar meu link" presente
+PASS [mobile:C] colagem não permitida: aviso pede para tentar de novo e permitir
+PASS [mobile:D] caminho de sempre: abrir o link pelo endereço entra normalmente
+PASS [mobile:D] link que não vale: aparece "Colar o link novo"
+PASS [mobile:D] colar um link que também não vale: volta para a mesma tela, sem travar
+PASS [mobile:E] passos do iPhone explicam a primeira vez (6 itens)
+PASS [mobile:E] "Pronto!" não aparece antes da hora
+RESULTADO: tudo PASS

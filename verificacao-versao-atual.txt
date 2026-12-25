@@ -1,0 +1,17 @@
+Verificação da versão ATUAL do site (main, commit 5932c8e), para comparar
+Capturada em 2026-12-25 17:57 -03. Mesmo robô e mesmo Supabase simulado. As linhas ANTES descrevem o comportamento de hoje.
+
+PASS [desktop:A] sem login: aparece a tela de boas-vindas
+PASS [desktop:A] ANTES: não existe botão de colar (a pessoa só tem o texto "toque no link")
+PASS [desktop:B] ANTES: dentro do app instalado, a tela manda tocar no link (o caminho sem saída)
+PASS [desktop:F] ANTES: depois de sair dentro do app, a tela manda tocar no link e não tem botão
+PASS [desktop:D] caminho de sempre: abrir o link pelo endereço entra normalmente
+PASS [desktop:D] ANTES: link que não vale só manda pedir outro
+PASS [mobile:A] sem login: aparece a tela de boas-vindas
+PASS [mobile:A] ANTES: não existe botão de colar (a pessoa só tem o texto "toque no link")
+PASS [mobile:B] ANTES: dentro do app instalado, a tela manda tocar no link (o caminho sem saída)
+PASS [mobile:F] ANTES: depois de sair dentro do app, a tela manda tocar no link e não tem botão
+PASS [mobile:D] caminho de sempre: abrir o link pelo endereço entra normalmente
+PASS [mobile:D] ANTES: link que não vale só manda pedir outro
+PASS [mobile:E] ANTES: 5 itens, termina em "Pronto!" sem falar do link
+RESULTADO: tudo PASS
