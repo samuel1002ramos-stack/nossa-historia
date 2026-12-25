@@ -16,9 +16,9 @@ import { TEMAS, TEMA_NEUTRO, estaLiberado, temaDaEpoca, temaPorId, textoAbertura
 
 // Porteiro: só deixa entrar quem tem login válido (o link pessoal).
 export default function App() {
-  const { estado, sair } = useSessao()
+  const { estado, sair, colar } = useSessao()
   if (estado.fase === 'carregando') return <Carregando />
-  if (estado.fase === 'erro') return <SemAcesso motivo={estado.motivo} />
+  if (estado.fase === 'erro') return <SemAcesso motivo={estado.motivo} onColar={colar} />
   return <Casa perfil={estado} sair={sair} />
 }
 

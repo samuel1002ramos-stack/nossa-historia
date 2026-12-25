@@ -173,6 +173,12 @@ main { flex: 1; width: 100%; }
   color: var(--cream); font: 500 calc(21px * var(--letra)) 'DM Sans', sans-serif; text-align: center; outline: none; min-height: 64px;
 }
 .boas-card small { color: var(--muted); font-size: calc(15px * var(--letra)); }
+/* Dica e aviso do botão "Colar meu link" */
+.boas-card .boas-dica { line-height: 1.5; }
+.boas-card .boas-aviso {
+  color: var(--cream); background: #ffffff0d; border: 1px dashed #e8c77d77;
+  border-radius: 14px; padding: 12px 14px; font-size: calc(17px * var(--letra));
+}
 
 /* ---------- Instalar como aplicativo ---------- */
 .instalar { margin: 22px 0 4px; padding: 16px; border-radius: 20px; border: 1px dashed #e8c77d88; background: #e8c77d12; display: flex; flex-direction: column; gap: 12px; }
