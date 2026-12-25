@@ -93,6 +93,10 @@ export default function Convites({ meuId, aviso }) {
           <p>
             Ele aparece <u>só agora</u>. Envie já. Se perder, é só gerar um novo (o antigo deixa de funcionar).
           </p>
+          <p>
+            No iPhone, quem já instalou o app precisa copiar este link e colar dentro do app
+            (botão «Colar meu link»).
+          </p>
           <code className="convite-link">{novo.link}</code>
           <a
             className="primary convite-zap"

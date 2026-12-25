@@ -1,16 +1,11 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase.js'
 import { SUPABASE_URL, SUPABASE_CHAVE } from './config.js'
+import { extrairCodigo } from './codigoConvite.js'
 
 // ---------- login pelo link pessoal ----------
 // O link é  SITE/#convite=<64 letras e números>. O pedaço depois do "#" nunca vai para servidor nenhum.
-const PADRAO = /[#&]convite=([a-f0-9]{64})/i
-
 const temLink = () => window.location.hash.startsWith('#convite')
-const lerCodigo = () => {
-  const m = window.location.hash.match(PADRAO)
-  return m ? m[1].toLowerCase() : null
-}
 const limparLink = () =>
   window.history.replaceState(null, '', window.location.pathname + window.location.search)
 
@@ -55,9 +50,17 @@ async function carregarPerfil() {
   return { perfil: data }
 }
 
+// Entra com um código que não veio pelo endereço (por exemplo, colado).
+async function entrarComCodigo(codigo) {
+  const r = await trocarCodigoPorLogin(codigo)
+  if (r.erro) return { fase: 'erro', motivo: r.erro }
+  const atual = await carregarPerfil()
+  return atual.perfil ? { fase: 'ok', ...atual.perfil } : { fase: 'erro', motivo: atual.motivo }
+}
+
 async function iniciar() {
   if (temLink()) {
-    const codigo = lerCodigo()
+    const codigo = extrairCodigo(window.location.hash)
     const r = codigo ? await trocarCodigoPorLogin(codigo) : { erro: 'link_invalido' }
     if (r.erro === 'rede') return { fase: 'erro', motivo: 'rede' } // mantém o link para tentar de novo
     limparLink()
@@ -98,5 +101,21 @@ export function useSessao() {
     setEstado({ fase: 'erro', motivo: 'saiu' })
   }
 
-  return { estado, sair }
+  // Lê o link que a pessoa copiou (por exemplo, do WhatsApp) e entra com ele.
+  const colar = async () => {
+    let texto
+    try {
+      texto = await navigator.clipboard.readText()
+    } catch {
+      return { erro: 'permissao' }
+    }
+    const codigo = extrairCodigo(texto)
+    if (!codigo) return { erro: 'sem_link' }
+    setEstado({ fase: 'carregando' })
+    const e = await entrarComCodigo(codigo)
+    setEstado(e)
+    return e.fase === 'ok' ? { ok: true } : { erro: e.motivo }
+  }
+
+  return { estado, sair, colar }
 }
