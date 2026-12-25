@@ -1,6 +1,7 @@
-# Evidências do PR #1 — iPhone: entrar no app instalado colando o link
+# Evidências — iPhone: entrar no app instalado colando o link
 
-Imagens e resultados de teste usados só para ilustrar o pull request #1.
+Imagens e resultados de teste usados só para ilustrar o pull request que adiciona o botão "Colar meu link"
+(branch `fix/iphone-colar-link`, que resolve a issue #1).
 Esta branch não faz parte do site e pode ser apagada depois que o PR for aceito.
 
 - `antes-…`: como o site está HOJE (main).
