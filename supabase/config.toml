@@ -1,0 +1,11 @@
+# Configuração mínima para a ferramenta de linha de comando do Supabase (opcional).
+# O projeto fica em https://supabase.com/dashboard/project/silmxuebkjyhgeibhnmu
+# e as chaves ficam lá, nos segredos do projeto — nunca neste repositório.
+project_id = "nossa-historia"
+
+# As duas funções fazem a própria conferência de quem está chamando.
+[functions.entrar]
+verify_jwt = false
+
+[functions.convites]
+verify_jwt = false
