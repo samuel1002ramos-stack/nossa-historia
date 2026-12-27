@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { estaInstalado } from '../lib/instalado.js'
 
 // Cartão "Instale o app no seu celular".
 // Não é um app de loja: é o próprio site instalado na tela inicial, com ícone
@@ -16,8 +17,7 @@ export default function InstalarApp() {
     return () => window.removeEventListener('beforeinstallprompt', aoPoder)
   }, [])
 
-  const jaInstalado =
-    window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone
+  const jaInstalado = estaInstalado()
   if (jaInstalado) return null
 
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent)
@@ -51,7 +51,11 @@ export default function InstalarApp() {
               <li>Abra este site no <b>Safari</b>.</li>
               <li>Toque no botão <b>Compartilhar</b> (o quadradinho com a seta ⬆).</li>
               <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
-              <li>Toque em <b>Adicionar</b>. Pronto!</li>
+              <li>Toque em <b>Adicionar</b>.</li>
+              <li>
+                Abra o app pelo ícone novo. Na primeira vez ele pede o seu link: no <b>WhatsApp</b>,
+                segure o dedo no link, toque em <b>Copiar</b> e volte no app.
+              </li>
             </>
           ) : (
             <>
