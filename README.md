@@ -3,10 +3,11 @@
 Plataforma familiar privada para guardar a história da família.
 *Uma história. Muitas gerações. Infinitas lembranças.*
 
-## Estado atual (Etapa 1)
+## Estado atual
 
 Recriação em React + Vite do site "Nosso Natal", com o mesmo visual.
-Os dados ainda ficam no navegador (localStorage). O Supabase entra na Etapa 3.
+Desde 24/12/2026 os dados da família ficam no Supabase (perfis, convites, fotos, mensagens e eventos).
+A estrutura do banco, as regras de acesso e as funções estão guardadas na pasta `supabase/` (veja `supabase/README.md`).
 
 ## Estrutura
 
@@ -16,6 +17,7 @@ src/pages/     telas do site
 src/components/ peças reutilizáveis
 src/styles/    base.css (visual) e natal.css (tema de Natal)
 src/lib/       funções de apoio
+supabase/     banco de dados, regras de acesso e funções de borda
 .github/       publicação automática no GitHub Pages
 PASSO-A-PASSO.md  guia para o dono do projeto
 ```
@@ -26,6 +28,7 @@ PASSO-A-PASSO.md  guia para o dono do projeto
 npm install     instala as dependências (uma vez)
 npm run dev     abre o site para testar no computador
 npm run build   gera a versão final na pasta dist/
+npm test        roda os testes automáticos
 ```
 
 ## Regras do projeto
